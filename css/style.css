@@ -1,0 +1,1248 @@
+/* =========================================================
+   1. DESIGN TOKENS & PALETTE
+========================================================= */
+:root {
+  --porcelain: #F8F7F3;      /* 70% Chủ đạo */
+  --ivory: #F2EEE5;          /* Trắng ngà */
+  --warm-cream: #EAE2D5;     /* Kem ấm */
+  --sand-beige: #D6C7B3;     /* 15% Trung tính */
+  --champagne: #C5AD89;      /* 5% Điểm nhấn */
+  --olive: #858B70;          /* 10% Thiên nhiên */
+  --charcoal: #292929;       /* 5% Chữ chính */
+  --charcoal-soft: #575550;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-subserif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, sans-serif;
+  --font-label: 'Montserrat', sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1180px;
+}
+
+/* =========================================================
+   2. RESET & BASE STYLES
+========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--porcelain);
+  color: var(--charcoal);
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--charcoal);
+  background-color: var(--porcelain);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.bg-porcelain { background-color: var(--porcelain); }
+.bg-ivory { background-color: var(--ivory); }
+.bg-cream { background-color: var(--warm-cream); }
+.text-center { text-align: center; }
+
+.section-padding {
+  padding: 96px 0;
+}
+
+.section-padding-sm {
+  padding: 72px 0;
+}
+
+/* =========================================================
+   3. TYPOGRAPHY & EDITORIAL LABELS
+========================================================= */
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 12px;
+}
+
+.eyebrow.light-text {
+  color: rgba(248, 247, 243, 0.9);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.15;
+  color: var(--charcoal);
+  text-transform: uppercase;
+}
+
+.section-header {
+  margin-bottom: 64px;
+}
+
+.divider-champagne {
+  width: 56px;
+  height: 1px;
+  background-color: var(--champagne);
+  margin: 22px auto 0;
+}
+
+.divider-champagne.left {
+  margin-left: 0;
+}
+
+/* Editorial Buttons */
+.btn-editorial {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  background: transparent;
+  border: 1px solid var(--champagne);
+  padding: 15px 34px;
+  cursor: pointer;
+  transition: all 0.45s var(--ease-editorial);
+}
+
+.btn-editorial:hover {
+  background-color: var(--champagne);
+  color: var(--porcelain);
+}
+
+.btn-editorial.btn-solid {
+  background-color: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--porcelain);
+}
+
+.btn-editorial.btn-solid:hover {
+  background-color: var(--olive);
+  border-color: var(--olive);
+}
+
+/* =========================================================
+   4. NAVIGATION & FLOATING AUDIO CONTROL
+========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 90;
+  padding: 18px 0;
+  background: rgba(248, 247, 243, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(197, 173, 137, 0.25);
+  transform: translateY(-100%);
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.navbar.visible {
+  transform: translateY(0);
+}
+
+.nav-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-monogram {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--charcoal);
+}
+
+.nav-links {
+  display: none;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--champagne);
+}
+
+/* Music Toggle Button */
+.music-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(248, 247, 243, 0.92);
+  border: 1px solid var(--sand-beige);
+  padding: 10px 16px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: all 0.35s ease;
+}
+
+.music-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-btn:hover {
+  border-color: var(--champagne);
+}
+
+.music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 12px;
+}
+
+.music-bars i {
+  display: block;
+  width: 1.5px;
+  height: 5px;
+  background-color: var(--olive);
+  transition: height 0.3s ease;
+}
+
+.music-btn.playing .music-bars i:nth-child(1) { animation: soundWave 0.9s infinite ease-in-out; }
+.music-btn.playing .music-bars i:nth-child(2) { animation: soundWave 0.9s 0.25s infinite ease-in-out; }
+.music-btn.playing .music-bars i:nth-child(3) { animation: soundWave 0.9s 0.5s infinite ease-in-out; }
+
+@keyframes soundWave {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+.music-label {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--charcoal);
+}
+
+/* =========================================================
+   5. SECTION 01 – OPENING SCREEN
+========================================================= */
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--porcelain);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 1.1s var(--ease-editorial), visibility 1.1s ease;
+}
+
+.opening-screen.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-olive-left {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 160px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.opening-card {
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+}
+
+/* Mediterranean Arch Photo Frame */
+.opening-arch-frame {
+  width: 210px;
+  height: 270px;
+  margin: 18px auto 28px;
+  border-radius: 120px 120px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--sand-beige);
+  padding: 6px;
+  background: var(--ivory);
+}
+
+.opening-arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 114px 114px 0 0;
+}
+
+.opening-names {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 6vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--charcoal);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.opening-names .ampersand {
+  font-style: italic;
+  color: var(--champagne);
+  margin: 0 8px;
+  font-size: 0.85em;
+}
+
+.opening-date {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  color: var(--charcoal-soft);
+  margin-top: 10px;
+}
+
+.opening-line-expand {
+  width: 0;
+  height: 1px;
+  background-color: var(--champagne);
+  margin: 24px auto 28px;
+  animation: expandLine 1.4s 0.6s var(--ease-editorial) forwards;
+}
+
+@keyframes expandLine {
+  to { width: 80px; }
+}
+
+/* =========================================================
+   6. SECTION 02 – HERO
+========================================================= */
+.hero-section {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--ivory);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center 25%;
+  will-change: transform;
+}
+
+/* Natural afternoon Mediterranean sunlight & readability gradient */
+.hero-sunlight-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(41, 41, 41, 0.12) 0%,
+    rgba(41, 41, 41, 0.08) 45%,
+    rgba(41, 41, 41, 0.58) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding-bottom: 68px;
+  color: var(--porcelain);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 7.5vw, 5.4rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+
+.hero-title .ampersand {
+  font-style: italic;
+  color: var(--warm-cream);
+  font-weight: 400;
+  margin: 0 12px;
+}
+
+.hero-meta {
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(248, 247, 243, 0.92);
+}
+
+.dot-sep {
+  margin: 0 12px;
+  color: var(--champagne);
+}
+
+/* =========================================================
+   7. SECTION 03 – OUR STORY TIMELINE
+========================================================= */
+.timeline-wrapper {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.timeline-spine {
+  display: none;
+}
+
+.story-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 72px;
+  align-items: center;
+}
+
+.story-item:last-child {
+  margin-bottom: 0;
+}
+
+.story-image-box {
+  overflow: hidden;
+  background-color: var(--ivory);
+}
+
+.story-image-box img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-editorial);
+}
+
+.story-item:hover .story-image-box img {
+  transform: scale(1.03);
+}
+
+.story-text-box {
+  padding: 8px 0;
+}
+
+.story-milestone-tag {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--olive);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.story-heading {
+  font-family: var(--font-subserif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 14px;
+}
+
+.story-desc {
+  font-size: 0.96rem;
+  color: var(--charcoal-soft);
+}
+
+/* =========================================================
+   8. SECTION 04 – COTTON PAPER INVITATION CARD
+========================================================= */
+.cotton-card {
+  max-width: 780px;
+  margin: 0 auto;
+  background-color: var(--ivory);
+  /* Subtle cotton paper texture effect */
+  background-image: radial-gradient(rgba(197, 173, 137, 0.08) 1px, transparent 0);
+  background-size: 18px 18px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(41, 41, 41, 0.04);
+}
+
+.cotton-card-inner {
+  border: 1px solid var(--champagne);
+  padding: 56px 28px;
+  text-align: center;
+}
+
+.card-olive-icon {
+  width: 96px;
+  margin: 0 auto 20px;
+}
+
+.families-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin: 40px 0 36px;
+}
+
+.family-role {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  color: var(--olive);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.family-parent {
+  font-family: var(--font-subserif);
+  font-size: 1.08rem;
+  color: var(--charcoal);
+}
+
+.family-address {
+  font-size: 0.85rem;
+  color: var(--charcoal-soft);
+  margin-top: 4px;
+}
+
+.family-divider {
+  width: 40px;
+  height: 1px;
+  background-color: var(--sand-beige);
+  margin: 0 auto;
+}
+
+.invitation-intro {
+  font-size: 0.95rem;
+  color: var(--charcoal-soft);
+  margin-bottom: 24px;
+}
+
+.invitation-couple {
+  margin: 24px 0 32px;
+}
+
+.couple-full-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--charcoal);
+}
+
+.couple-and {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.8rem;
+  color: var(--champagne);
+  display: block;
+  margin: 4px 0;
+}
+
+.invitation-datetime {
+  border-top: 1px solid rgba(197, 173, 137, 0.45);
+  border-bottom: 1px solid rgba(197, 173, 137, 0.45);
+  padding: 24px 12px;
+  margin: 0 auto 28px;
+  max-width: 520px;
+}
+
+.invite-day {
+  font-family: var(--font-subserif);
+  font-size: 1.15rem;
+  color: var(--charcoal);
+}
+
+.invite-lunar {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--charcoal-soft);
+  margin: 4px 0 10px;
+}
+
+.invite-place {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.invitation-closing {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--charcoal-soft);
+}
+
+/* =========================================================
+   9. SECTION 05 – COUNTDOWN
+========================================================= */
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 4vw, 36px);
+  margin-top: 44px;
+}
+
+.countdown-item {
+  min-width: 64px;
+}
+
+.countdown-number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--charcoal);
+  letter-spacing: 0.05em;
+}
+
+.countdown-label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.26em;
+  color: var(--olive);
+  margin-top: 12px;
+}
+
+.countdown-sep {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--champagne);
+  transform: translateY(-12px);
+}
+
+/* =========================================================
+   10. SECTION 06 – SCHEDULE / EVENTS
+========================================================= */
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.event-card {
+  background-color: var(--porcelain);
+  border: 1px solid rgba(214, 199, 179, 0.7);
+  padding: 44px 28px;
+  text-align: center;
+  transition: transform 0.5s var(--ease-editorial), border-color 0.4s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--champagne);
+}
+
+.event-icon {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 20px;
+  color: var(--olive);
+}
+
+.event-time {
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: var(--champagne);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.event-title {
+  font-family: var(--font-subserif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.event-location {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.event-desc {
+  font-size: 0.88rem;
+  color: var(--charcoal-soft);
+}
+
+/* =========================================================
+   11. SECTION 07 – VENUE
+========================================================= */
+.venue-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.venue-photo-frame {
+  padding: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--sand-beige);
+  overflow: hidden;
+}
+
+.venue-photo-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.venue-title {
+  font-family: var(--font-subserif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  margin: 24px 0 10px;
+}
+
+.venue-address {
+  font-size: 0.96rem;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+
+.venue-note {
+  font-size: 0.92rem;
+  color: var(--charcoal-soft);
+  margin-bottom: 24px;
+}
+
+.venue-map-embed {
+  width: 100%;
+  height: 210px;
+  border: 1px solid var(--sand-beige);
+  margin-bottom: 28px;
+  filter: grayscale(35%) contrast(95%);
+}
+
+.venue-map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* =========================================================
+   12. SECTION 08 – MASONRY GALLERY & LIGHTBOX
+========================================================= */
+.masonry-gallery {
+  column-count: 1;
+  column-gap: 28px;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background-color: var(--porcelain);
+}
+
+.masonry-item img {
+  width: 100%;
+  display: block;
+  transition: transform 1s var(--ease-editorial);
+}
+
+.masonry-item:hover img {
+  transform: scale(1.03);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(41, 41, 41, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-stage {
+  max-width: 88vw;
+  max-height: 85vh;
+  text-align: center;
+}
+
+.lightbox-stage img {
+  max-height: 78vh;
+  width: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--warm-cream);
+  margin-top: 14px;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  background: none;
+  border: none;
+  color: var(--porcelain);
+  cursor: pointer;
+  padding: 16px;
+  font-size: 1.6rem;
+  opacity: 0.75;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  opacity: 1;
+}
+
+.lightbox-close { top: 18px; right: 24px; font-size: 2.2rem; }
+.lightbox-nav.prev { left: 16px; }
+.lightbox-nav.next { right: 16px; }
+
+/* =========================================================
+   13. SECTION 09 – RSVP FORM
+========================================================= */
+.rsvp-container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.rsvp-subtitle {
+  font-size: 0.95rem;
+  color: var(--charcoal-soft);
+  margin-top: 16px;
+}
+
+.rsvp-form {
+  background-color: var(--ivory);
+  border: 1px solid var(--sand-beige);
+  padding: 40px 28px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.rsvp-form label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--charcoal);
+  background-color: var(--porcelain);
+  border: 1px solid var(--sand-beige);
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  border-color: var(--champagne);
+}
+
+.rsvp-feedback {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--olive);
+}
+
+/* =========================================================
+   14. SECTION 10 – THANK YOU FOOTER
+========================================================= */
+.thankyou-section {
+  position: relative;
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  color: var(--porcelain);
+}
+
+.thankyou-media {
+  position: absolute;
+  inset: 0;
+}
+
+.thankyou-media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+}
+
+.thankyou-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(41, 41, 41, 0.48);
+}
+
+.thankyou-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 80px 24px;
+}
+
+.thankyou-olive {
+  width: 96px;
+  margin: 0 auto 24px;
+}
+
+.thankyou-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.thankyou-text {
+  font-size: 0.98rem;
+  color: rgba(248, 247, 243, 0.9);
+  margin-bottom: 40px;
+}
+
+.thankyou-names {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+}
+
+.thankyou-date {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  margin-top: 8px;
+  color: var(--warm-cream);
+}
+
+/* =========================================================
+   15. SUBTLE EDITORIAL ANIMATIONS
+========================================================= */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeInUp 1.1s var(--ease-editorial) forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.35s; }
+.delay-3 { animation-delay: 0.55s; }
+.delay-4 { animation-delay: 0.75s; }
+.delay-5 { animation-delay: 0.95s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s var(--ease-editorial), transform 1s var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.olive-sway {
+  animation: oliveGentleSway 7s ease-in-out infinite alternate;
+  transform-origin: bottom left;
+}
+
+@keyframes oliveGentleSway {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(2deg); }
+}
+
+/* =========================================================
+   16. DESKTOP RESPONSIVE (2-COLUMN EDITORIAL LAYOUTS)
+========================================================= */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .section-padding {
+    padding: 128px 0;
+  }
+
+  /* Two-column Story Timeline */
+  .timeline-spine {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background-color: var(--champagne);
+    opacity: 0.55;
+    transform: translateX(-50%);
+  }
+
+  .story-item {
+    grid-template-columns: 1fr 1fr;
+    gap: 84px;
+    margin-bottom: 96px;
+  }
+
+  .story-item:nth-child(even) .story-image-box {
+    order: 2;
+  }
+
+  .story-item:nth-child(odd) .story-text-box {
+    text-align: right;
+  }
+
+  /* Invitation Card Two-column Families */
+  .cotton-card {
+    padding: 28px;
+  }
+
+  .cotton-card-inner {
+    padding: 72px 56px;
+  }
+
+  .families-grid {
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+  }
+
+  .family-divider {
+    width: 1px;
+    height: 76px;
+  }
+
+  /* Three-column Events */
+  .events-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Two-column Venue */
+  .venue-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 64px;
+  }
+
+  /* Asymmetric Masonry Gallery */
+  .masonry-gallery {
+    column-count: 3;
+    column-gap: 32px;
+  }
+
+  .masonry-item {
+    margin-bottom: 32px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rsvp-form {
+    padding: 56px 52px;
+  }
+}
+/* =========================================================
+   17. HIDDEN YOUTUBE AUDIO PLAYER
+========================================================= */
+#youtube-player-wrapper {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  opacity: 0.001;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+/* =========================================================
+   19. EDITORIAL WEDDING CALENDAR SHEET
+========================================================= */
+.calendar-sheet {
+  max-width: 440px;
+  margin: 56px auto 0;
+  background-color: var(--ivory);
+  border: 1px solid var(--sand-beige);
+  padding: 28px 24px 32px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(197, 173, 137, 0.45);
+}
+
+.calendar-month-year {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.calendar-badge {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--olive);
+  text-transform: uppercase;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 10px;
+}
+
+.calendar-weekdays span {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--charcoal-soft);
+  padding: 6px 0;
+}
+
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 6px;
+  align-items: center;
+  justify-items: center;
+}
+
+.calendar-day {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--charcoal);
+  position: relative;
+}
+
+.calendar-day.empty {
+  pointer-events: none;
+}
+
+.calendar-day.wedding-day {
+  color: var(--porcelain);
+  background-color: var(--olive);
+  border-radius: 50%;
+  font-weight: 500;
+  box-shadow: 0 0 0 3px var(--porcelain), 0 0 0 4px var(--champagne);
+}
+
+@media (min-width: 768px) {
+  .calendar-sheet {
+    margin-top: 64px;
+    padding: 34px 36px 38px;
+  }
+
+  .calendar-day {
+    width: 42px;
+    height: 42px;
+    font-size: 1.12rem;
+  }
+}

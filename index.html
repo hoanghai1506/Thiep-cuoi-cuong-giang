@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation | Modern Mediterranean Editorial</title>
+  <meta name="description" content="A Love Story By The Sea - Trân trọng kính mời quý khách đến tham dự lễ thành hôn của chúng tôi." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Wedding Invitation | A Love Story By The Sea" />
+  <meta property="og:description" content="Trân trọng kính mời quý khách chung vui trong ngày trọng đại của hai gia đình." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero.webp" />
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Be Vietnam Pro, Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked">
+
+  <!-- Background Ambient Music -->
+<!-- Hidden YouTube Audio Player Container -->
+  <div id="youtube-player-wrapper" aria-hidden="true">
+    <div id="youtube-player"></div>
+  </div>
+
+  <!-- Floating Music Control (Giữ nguyên nút điều khiển góc màn hình) -->
+  <button id="music-toggle" class="music-btn hidden" aria-label="Bật hoặc tắt nhạc nền" title="Âm nhạc">
+    <span class="music-bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="music-label">SOUND OFF</span>
+  </button>
+
+  <!-- Minimalist Top Navigation -->
+  <header id="navbar" class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-monogram" data-bind="monogram">M &amp; L</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#story">Our Story</a>
+        <a href="#invitation">Invitation</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#venue">Venue</a>
+        <a href="#gallery">Moments</a>
+        <a href="#rsvp">RSVP</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECTION 01 – OPENING / MỞ THIỆP
+  ========================================================== -->
+  <section id="opening" class="opening-screen" aria-label="Màn hình mở thiệp">
+    <!-- Subtle Mediterranean Olive Branch SVG Watermark -->
+    <svg class="olive-sway opening-olive-left" viewBox="0 0 180 260" fill="none" aria-hidden="true">
+      <path d="M20 240C65 185 105 110 140 20" stroke="#858B70" stroke-width="1" stroke-linecap="round"/>
+      <path d="M58 192C38 182 28 164 34 150C48 154 60 172 58 192Z" stroke="#858B70" stroke-width="0.9"/>
+      <path d="M84 152C106 150 124 138 126 122C110 120 92 134 84 152Z" stroke="#858B70" stroke-width="0.9"/>
+      <path d="M106 112C86 102 78 84 84 70C98 74 108 92 106 112Z" stroke="#858B70" stroke-width="0.9"/>
+      <path d="M124 72C144 68 158 54 158 40C144 40 130 54 124 72Z" stroke="#858B70" stroke-width="0.9"/>
+    </svg>
+
+    <div class="opening-card">
+      <p class="eyebrow fade-in-up delay-1">YOU ARE INVITED</p>
+
+      <div class="opening-arch-frame fade-in-up delay-2">
+        <img data-bind-src="openingImage" src="images/opening.webp" alt="Ảnh cô dâu và chú rể" />
+      </div>
+
+      <h1 class="opening-names fade-in-up delay-3">
+        <span data-bind="groomShortName">Đinh Cường</span>
+        <span class="ampersand">&amp;</span>
+        <span data-bind="brideShortName">Hà Giang</span>
+      </h1>
+
+      <p class="opening-date fade-in-up delay-4" data-bind="displayDate">27 . 12 . 2026</p>
+
+      <div class="opening-line-expand"></div>
+
+      <button id="open-invitation-btn" class="btn-editorial fade-in-up delay-5">
+        OPEN INVITATION
+      </button>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <!-- =========================================================
+         SECTION 02 – HERO / TRANG BÌA
+    ========================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-media">
+        <img
+          data-bind-src="heroImage"
+          src="images/hero.webp"
+          alt="Cô dâu váy trắng sữa và chú rể vest đen tại biệt thự Địa Trung Hải"
+          class="hero-img parallax-img"
+        />
+        <div class="hero-sunlight-overlay"></div>
+      </div>
+
+      <div class="hero-content container">
+        <p class="eyebrow light-text reveal-line">THE BEGINNING OF FOREVER</p>
+        <h2 class="hero-title reveal-line">
+          <span data-bind="groomShortName">Đinh Cường</span>
+          <span class="ampersand">&amp;</span>
+          <span data-bind="brideShortName">Hà Giang</span>
+        </h2>
+        <div class="hero-meta reveal-line">
+          <span data-bind="heroSubtitleDate">SUNDAY, DECEMBER 27, 2026</span>
+          <span class="dot-sep">&bull;</span>
+          <span data-bind="heroLocation"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 – OUR STORY / CÂU CHUYỆN TÌNH YÊU
+    ========================================================== -->
+    <section id="story" class="section-padding bg-porcelain">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <p class="eyebrow">A LOVE STORY BY THE SEA</p>
+          <h2 class="section-title">OUR STORY</h2>
+          <div class="divider-champagne"></div>
+        </div>
+
+        <div class="timeline-wrapper" id="story-timeline">
+          <div class="timeline-spine" aria-hidden="true"></div>
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04 – THE WEDDING INVITATION / LỜI MỜI
+    ========================================================== -->
+    <section id="invitation" class="section-padding bg-cream">
+      <div class="container">
+        <div class="cotton-card reveal">
+          <div class="cotton-card-inner">
+            <!-- Botanical Olive Branch Accent -->
+            <svg class="card-olive-icon olive-sway" viewBox="0 0 120 48" fill="none" aria-hidden="true">
+              <path d="M10 34C42 28 78 20 110 12" stroke="#858B70" stroke-width="1" stroke-linecap="round"/>
+              <path d="M36 28C28 18 32 8 42 8C46 16 44 24 36 28Z" stroke="#858B70" stroke-width="0.9"/>
+              <path d="M62 22C68 32 78 36 86 30C80 22 70 20 62 22Z" stroke="#858B70" stroke-width="0.9"/>
+              <path d="M84 17C78 8 82 2 90 3C94 9 90 15 84 17Z" stroke="#858B70" stroke-width="0.9"/>
+            </svg>
+
+            <p class="eyebrow">TRÂN TRỌNG KÍNH MỜI</p>
+            <h2 class="section-title">WITH LOVE AND JOY</h2>
+
+            <div class="families-grid">
+              <div class="family-col">
+                <span class="family-role">NHÀ TRAI</span>
+                <p class="family-parent" data-bind="groomFather">Ông Đinh Văn Thắng</p>
+                <p class="family-parent" data-bind="groomMother">Bà Trần Thị Mỵ</p>
+                <p class="family-address" data-bind="groomAddress">Thôn Nam Tân - Xã Thanh Lâm - Tỉnh Ninh Bình</p>
+              </div>
+
+              <div class="family-divider" aria-hidden="true"></div>
+
+              <div class="family-col">
+                <span class="family-role">NHÀ GÁI</span>
+                <p class="family-parent" data-bind="brideFather">Ông Nguyễn Văn Hương</p>
+                <p class="family-parent" data-bind="brideMother">Bà Nguyễn Thị Thanh</p>
+                <p class="family-address" data-bind="brideAddress">Tổ dân phố La Mát - Phường Châu Sơn - Tỉnh Ninh Bình</p>
+              </div>
+            </div>
+
+            <p class="invitation-intro">
+              Trân trọng báo tin lễ thành hôn của hai con chúng tôi
+            </p>
+
+            <div class="invitation-couple">
+              <h3 class="couple-full-name" data-bind="groomFullName">Đinh Văn Cường</h3>
+              <span class="couple-and">&amp;</span>
+              <h3 class="couple-full-name" data-bind="brideFullName">Nguyễn Hà Giang</h3>
+            </div>
+
+            <div class="invitation-datetime">
+              <p class="invite-day" data-bind="lunarAndSolarDate">
+                Vào lúc 17:00 &bull; Thứ Bảy, ngày 24 tháng 10 năm 2026
+              </p>
+              <p class="invite-lunar" data-bind="lunarDate">
+                (Tức ngày 15 tháng 09 năm Bính Ngọ)
+              </p>
+              <p class="invite-place" data-bind="venueName">
+                Tại Amalfi Cliffside Villa &amp; Terrace
+              </p>
+            </div>
+
+            <p class="invitation-closing">
+              Sự hiện diện của Quý vị là niềm vinh hạnh lớn lao cho gia đình chúng tôi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05 – WEDDING COUNTDOWN / ĐẾM NGƯỢC
+    ========================================================== -->
+    <section id="countdown" class="section-padding-sm bg-porcelain">
+      <div class="container text-center reveal">
+        <p class="eyebrow">SAVE THE DATE</p>
+        <h2 class="section-title">COUNTING DOWN TO FOREVER</h2>
+
+        <div class="countdown-grid" role="timer" aria-live="polite">
+          <div class="countdown-item">
+            <span id="cd-days" class="countdown-number">00</span>
+            <span class="countdown-label">DAYS</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-item">
+            <span id="cd-hours" class="countdown-number">00</span>
+            <span class="countdown-label">HOURS</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-item">
+            <span id="cd-minutes" class="countdown-number">00</span>
+            <span class="countdown-label">MINUTES</span>
+          </div>
+          <span class="countdown-sep" aria-hidden="true">:</span>
+          <div class="countdown-item">
+            <span id="cd-seconds" class="countdown-number">00</span>
+            <span class="countdown-label">SECONDS</span>
+          </div>
+        </div>
+      </div>
+        <!-- Editorial Calendar Sheet -->
+        <div class="calendar-sheet reveal" aria-label="Lịch tháng tổ chức lễ cưới">
+          <div class="calendar-header">
+            <span id="calendar-month-year" class="calendar-month-year">OCTOBER • 2026</span>
+            <span class="calendar-badge">OUR WEDDING DAY</span>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>T2</span>
+            <span>T3</span>
+            <span>T4</span>
+            <span>T5</span>
+            <span>T6</span>
+            <span>T7</span>
+            <span>CN</span>
+          </div>
+          <div id="calendar-days-grid" class="calendar-days-grid">
+            <!-- Tự động render theo ngày cưới trong js/config.js -->
+          </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 06 – THE CELEBRATION / LỊCH TRÌNH LỄ CƯỚI
+    ========================================================== -->
+    <section id="schedule" class="section-padding bg-ivory">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <p class="eyebrow">ORDER OF EVENTS</p>
+          <h2 class="section-title">THE CELEBRATION</h2>
+          <div class="divider-champagne"></div>
+        </div>
+
+        <div class="events-grid" id="events-grid">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 07 – THE VENUE / ĐỊA ĐIỂM
+    ========================================================== -->
+    <section id="venue" class="section-padding bg-porcelain">
+      <div class="container">
+        <div class="venue-layout reveal">
+          <div class="venue-visual">
+            <div class="venue-photo-frame">
+              <img
+                data-bind-src="venueImage"
+                src="images/venue.webp"
+                alt="Không gian tiệc cưới Địa Trung Hải nhìn ra biển"
+                loading="lazy"
+                class="zoom-on-scroll"
+              />
+            </div>
+          </div>
+
+          <div class="venue-details">
+            <p class="eyebrow">DESTINATION</p>
+            <h2 class="section-title">WHERE WE CELEBRATE</h2>
+            <div class="divider-champagne left"></div>
+
+            <h3 class="venue-title" data-bind="venueName">Amalfi Cliffside Villa &amp; Terrace</h3>
+            <p class="venue-address" data-bind="venueAddress">
+              Đường Trần Phú, Vĩnh Nguyên, Thành phố Nha Trang, Khánh Hòa
+            </p>
+            <p class="venue-note" data-bind="venueNote">
+              
+            </p>
+
+            <div class="venue-map-embed">
+              <iframe
+                id="google-map-iframe"
+                title="Bản đồ địa điểm tổ chức lễ cưới"
+                src=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <a
+              id="directions-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-editorial"
+            >
+              GET DIRECTIONS
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 08 – OUR MOMENTS / ALBUM ẢNH
+    ========================================================== -->
+    <section id="gallery" class="section-padding bg-cream">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <p class="eyebrow">EDITORIAL GALLERY</p>
+          <h2 class="section-title">MOMENTS TO REMEMBER</h2>
+          <div class="divider-champagne"></div>
+        </div>
+
+        <div class="masonry-gallery" id="masonry-gallery">
+          <!-- Populated dynamically from js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 09 – RSVP / XÁC NHẬN THAM DỰ
+    ========================================================== -->
+    <section id="rsvp" class="section-padding bg-porcelain">
+      <div class="container">
+        <div class="rsvp-container reveal">
+          <div class="section-header text-center">
+            <p class="eyebrow">BE OUR GUEST</p>
+            <h2 class="section-title">KINDLY RSVP</h2>
+            <p class="rsvp-subtitle" data-bind="rsvpDeadline">
+              Vui lòng xác nhận tham dự trước ngày 10.10.2026 để gia đình đón tiếp chu đáo nhất.
+            </p>
+          </div>
+
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <div class="form-group">
+              <label for="guest-name">HỌ VÀ TÊN KHÁCH MỜI *</label>
+              <input
+                type="text"
+                id="guest-name"
+                name="name"
+                placeholder="Nhập họ và tên của quý khách"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guest-attendance">XÁC NHẬN THAM DỰ *</label>
+                <select id="guest-attendance" name="attendance" required>
+                  <option value="Tham dự">Trân trọng tham dự</option>
+                  <option value="Không thể tham dự">Rất tiếc, không thể tham dự</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="guests-count-group">
+                <label for="guest-count">SỐ LƯỢNG NGƯỜI THAM DỰ</label>
+                <select id="guest-count" name="guests">
+                  <option value="1">1 Khách</option>
+                  <option value="2">2 Khách</option>
+                  <option value="3">3 Khách</option>
+                  <option value="4">4 Khách</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="guest-message">LỜI CHÚC GỬI CÔ DÂU &amp; CHÚ RỂ</label>
+              <textarea
+                id="guest-message"
+                name="message"
+                rows="4"
+                placeholder="Gửi lời chúc phúc đến hai bạn..."
+              ></textarea>
+            </div>
+
+            <div class="text-center">
+              <button type="submit" id="rsvp-submit-btn" class="btn-editorial btn-solid">
+                GỬI XÁC NHẬN
+              </button>
+            </div>
+
+            <div id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+    
+    <!-- =========================================================
+         SECTION 10 – THANK YOU / LỜI CẢM ƠN
+    ========================================================== -->
+    <footer id="thank-you" class="thankyou-section">
+      <div class="thankyou-media">
+        <img
+          data-bind-src="thankYouImage"
+          src="images/thankyou.webp"
+          alt="Cô dâu chú rể đứng cạnh nhau trước biển lúc hoàng hôn"
+          loading="lazy"
+          class="parallax-img"
+        />
+        <div class="thankyou-overlay"></div>
+      </div>
+
+      <div class="thankyou-content container reveal">
+        <svg class="thankyou-olive olive-sway" viewBox="0 0 120 48" fill="none" aria-hidden="true">
+          <path d="M10 34C42 28 78 20 110 12" stroke="#F8F7F3" stroke-width="1" stroke-linecap="round"/>
+          <path d="M36 28C28 18 32 8 42 8C46 16 44 24 36 28Z" stroke="#F8F7F3" stroke-width="0.9"/>
+          <path d="M62 22C68 32 78 36 86 30C80 22 70 20 62 22Z" stroke="#F8F7F3" stroke-width="0.9"/>
+          <path d="M84 17C78 8 82 2 90 3C94 9 90 15 84 17Z" stroke="#F8F7F3" stroke-width="0.9"/>
+        </svg>
+
+        <h2 class="thankyou-heading">WE CAN'T WAIT TO CELEBRATE WITH YOU.</h2>
+        <p class="thankyou-text">
+          Cảm ơn quý khách đã dành thời gian quý báu và tình cảm chân thành để đến chung vui cùng hai gia đình trong khởi đầu mới của chúng tôi.
+        </p>
+
+        <div class="thankyou-signoff">
+          <p class="thankyou-names">
+            <span data-bind="groomShortName">Đinh Cường</span> &amp; <span data-bind="brideShortName">Hà Giang</span>
+          </p>
+          <p class="thankyou-date" data-bind="displayDate">27 . 12 . 2026</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Xem ảnh phóng to">
+    <button id="lightbox-close" class="lightbox-close" aria-label="Đóng">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" aria-label="Ảnh trước">&#10094;</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav next" aria-label="Ảnh tiếp theo">&#10095;</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
