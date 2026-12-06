@@ -392,6 +392,75 @@ function initLightbox() {
 /* =========================================================
    7. RSVP SUBMISSION TO GOOGLE SHEETS
 ========================================================= */
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function renderWishes(wishes) {
+  const listEl = document.getElementById("wishes-list");
+  if (!listEl) return;
+
+  if (!Array.isArray(wishes) || wishes.length === 0) {
+    listEl.innerHTML = `<p class="wishes-empty">Hãy là người đầu tiên gửi lời chúc phúc đến cô dâu và chú rể.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = wishes
+    .map(
+      (item) => `
+        <article class="wish-card">
+          <p class="wish-message">“${escapeHtml(item.message)}”</p>
+          <div class="wish-meta">
+            <span>${escapeHtml(item.name || "Khách mời")}</span>
+            <span class="wish-time">${escapeHtml(item.timestamp || "")}</span>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+}
+
+function loadWishes() {
+  const localSaved = JSON.parse(localStorage.getItem("wedding_rsvps") || "[]")
+    .filter((item) => item.message && item.message.trim())
+    .reverse();
+
+  if (!WEDDING_CONFIG.rsvpGoogleSheetsUrl) {
+    renderWishes(localSaved);
+    return;
+  }
+
+  const callbackName = `__weddingWishes${Date.now()}${Math.random().toString(36).slice(2)}`;
+  const script = document.createElement("script");
+  const endpoint = new URL(WEDDING_CONFIG.rsvpGoogleSheetsUrl);
+  endpoint.searchParams.set("callback", callbackName);
+
+  let timeoutId;
+  const cleanup = () => {
+    window.clearTimeout(timeoutId);
+    delete window[callbackName];
+    script.remove();
+  };
+
+  window[callbackName] = (data) => {
+    renderWishes(data && Array.isArray(data.wishes) ? data.wishes : []);
+    cleanup();
+  };
+  script.onerror = () => {
+    renderWishes(localSaved);
+    cleanup();
+  };
+  script.src = endpoint.toString();
+  script.async = true;
+  timeoutId = window.setTimeout(() => {
+    renderWishes(localSaved);
+    cleanup();
+  }, 15000);
+  document.head.appendChild(script);
+}
+
 function initRsvpForm() {
   const form = document.getElementById("rsvp-form");
   const attendanceSelect = document.getElementById("guest-attendance");
@@ -400,6 +469,8 @@ function initRsvpForm() {
   const submitBtn = document.getElementById("rsvp-submit-btn");
 
   if (!form) return;
+
+  loadWishes();
 
   attendanceSelect?.addEventListener("change", () => {
     if (attendanceSelect.value === "Không thể tham dự") {
@@ -442,15 +513,34 @@ function initRsvpForm() {
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-      } else {
-        // Local demo fallback if Google Sheets URL is not yet configured
-        const saved = JSON.parse(localStorage.getItem("wedding_rsvps") || "[]");
-        saved.push(payload);
-        localStorage.setItem("wedding_rsvps", JSON.stringify(saved));
+      }
+
+      const saved = JSON.parse(localStorage.getItem("wedding_rsvps") || "[]");
+      saved.push(payload);
+      localStorage.setItem("wedding_rsvps", JSON.stringify(saved));
+
+      // Cập nhật lời chúc lên danh sách ngay lập tức nếu có nhập lời chúc
+      if (message) {
+        const listEl = document.getElementById("wishes-list");
+        const emptyMsg = listEl?.querySelector(".wishes-empty");
+        if (emptyMsg) emptyMsg.remove();
+
+        const newCard = document.createElement("article");
+        newCard.className = "wish-card";
+        newCard.innerHTML = `
+          <p class="wish-message">“${escapeHtml(message)}”</p>
+          <div class="wish-meta">
+            <span>${escapeHtml(name)}</span>
+            <span class="wish-time">${escapeHtml(payload.timestamp)}</span>
+          </div>
+        `;
+        listEl?.prepend(newCard);
       }
 
       feedbackEl.textContent = `Cảm ơn ${name}! Gia đình đã nhận được xác nhận và lời chúc của quý khách.`;
       form.reset();
+      guestsGroup.style.opacity = "1";
+      guestsGroup.style.pointerEvents = "auto";
     } catch (err) {
       feedbackEl.textContent = "Có lỗi kết nối, quý khách vui lòng thử lại sau giây lát.";
     } finally {
@@ -458,12 +548,9 @@ function initRsvpForm() {
       submitBtn.textContent = "GỬI XÁC NHẬN";
     }
   });
-  
-
-
-
-
 }
+
+
 /* =========================================================
    4B. EDITORIAL WEDDING CALENDAR
 ========================================================= */

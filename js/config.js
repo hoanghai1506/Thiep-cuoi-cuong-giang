@@ -13,8 +13,8 @@ const WEDDING_CONFIG = {
   monogram: "C & G",
   groomShortName: "Đinh Cường",
   brideShortName: "Hà Giang",
-  groomFullName: "Đinh Văn Cường",
-  brideFullName: "Nguyễn Hà Giang",
+  groomFullName: "Đinh Cường",
+  brideFullName: "Hà Giang",
 
   // 2. Thời gian tổ chức (Định dạng ISO cho đồng hồ đếm ngược)
   weddingDateISO: "2026-12-27T17:00:00+07:00",
@@ -50,25 +50,25 @@ const WEDDING_CONFIG = {
   // 6. Câu chuyện tình yêu (Section 03)
   ourStory: [
     {
-      milestone: "CHAPTER I • AUTUMN 2020",
+      milestone: "CHAPTER I ",
       title: "First Meeting",
       description: "Tình yêu bắt đầu từ những điều bình dị nhất, giữa những năm tháng thanh xuân mà có lẽ sau này nhìn lại, chúng mình sẽ luôn mỉm cười khi nhớ về.",
       image: "images/story-1.webp"
     },
     {
-      milestone: "CHAPTER II • WINTER 2023",
+      milestone: "CHAPTER II ",
       title: "First Date",
       description: "Từ những ngày còn ngồi trên ghế nhà trường đến khi bắt đầu trưởng thành, chúng mình học cách thấu hiểu, sẻ chia, bao dung và cùng nhau bước tiếp.",
       image: "images/story-2.webp"
     },
     {
-      milestone: "CHAPTER III • SUMMER 2025",
+      milestone: "CHAPTER III ",
       title: "The Proposal",
       description: "Chúng mình nhận ra rằng tình yêu không chỉ là cảm xúc của những ngày đầu, mà còn là sự lựa chọn đồng hành qua năm tháng.",
       image: "images/story-3.webp"
     },
     {
-      milestone: "CHAPTER IV • OCTOBER 2026",
+      milestone: "CHAPTER IV ",
       title: "Forever Begins",
       description: "Ngày hôm nay, không còn là những lời hẹn của tuổi học trò, mà là lời hẹn cùng nhau xây dựng một mái ấm, cùng sẻ chia những niềm vui, nỗi buồn và những chặng đường phía trước.",
       image: "images/story-4.webp"
@@ -95,7 +95,7 @@ const WEDDING_CONFIG = {
       icon: "toast",
       time: "18:30 PM • 26.12.2026",
       title: "Tiệc Tối Thân Mật",
-      location: " Tại tư gia nhà trai & nhà gái • ",
+      location: " Tại tư gia nhà trai • ",
       description: "Một buổi tối ấm cúng bên những người bạn và gia đình thân thiết, nơi chúng tôi cùng nhau nâng ly chúc mừng tình yêu và hạnh phúc mới."
     }
   ],

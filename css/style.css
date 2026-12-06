@@ -423,11 +423,19 @@ a {
   margin: 0 12px;
 }
 
+@media (max-width: 767px) {
+  .hero-title > span {
+    display: block;
+  }
+}
+
 .hero-meta {
+  width: 100%;
   font-family: var(--font-label);
   font-size: 0.74rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
+  text-align: center;
   color: rgba(248, 247, 243, 0.92);
 }
 
@@ -1245,4 +1253,71 @@ a {
     height: 42px;
     font-size: 1.12rem;
   }
+}
+/* =========================================================
+   20. GUEST WISHES WALL
+========================================================= */
+.wishes-wall {
+  margin-top: 56px;
+}
+
+.wishes-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.wishes-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--charcoal);
+}
+
+.wishes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.wish-card {
+  background-color: var(--ivory);
+  border: 1px solid rgba(197, 173, 137, 0.5);
+  padding: 22px 24px;
+}
+
+.wish-message {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+
+.wish-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.wish-time {
+  color: var(--charcoal-soft);
+  letter-spacing: 0.08em;
+}
+
+.wishes-empty {
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--charcoal-soft);
+  padding: 20px;
 }

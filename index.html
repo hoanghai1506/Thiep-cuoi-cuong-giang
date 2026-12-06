@@ -110,8 +110,7 @@
         </h2>
         <div class="hero-meta reveal-line">
           <span data-bind="heroSubtitleDate">SUNDAY, DECEMBER 27, 2026</span>
-          <span class="dot-sep">&bull;</span>
-          <span data-bind="heroLocation"></span>
+
         </div>
       </div>
     </section>
@@ -404,6 +403,17 @@
 
             <div id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></div>
           </form>
+
+          <!-- Danh sách lời chúc hiển thị trên web -->
+          <div id="wishes-wall" class="wishes-wall" aria-label="Lời chúc từ khách mời">
+            <div class="wishes-header">
+              <p class="eyebrow">WARMEST WISHES</p>
+              <h3 class="wishes-title">LỜI CHÚC TỪ KHÁCH MỜI</h3>
+            </div>
+            <div id="wishes-list" class="wishes-list">
+              <!-- Các lời chúc sẽ được render tại đây -->
+            </div>
+          </div>
         </div>
       </div>
     </section>
